@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spindle</title>
+    <link rel="stylesheet" href="/src/styles/themes.css" />
+    <link rel="stylesheet" href="/src/styles/glass.css" />
+    <link rel="stylesheet" href="/src/styles/app.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="app">
+      <header id="titlebar" data-tauri-drag-region>
+        <div class="tb-left" data-tauri-drag-region>
+          <button class="icon-btn" id="btn-sidebar" title="Toggle sidebar" aria-label="Toggle sidebar"><span data-icon="menu"></span></button>
+        </div>
+        <div class="tb-title" data-tauri-drag-region>Spindle</div>
+        <div class="tb-right" data-tauri-drag-region></div>
+      </header>
+      <main id="layout">
+        <aside id="sidebar" class="glass panel">
+          <nav id="nav">
+            <div class="nav-section">Library</div>
+            <button class="nav-item active" data-view="library"><span data-icon="music"></span> Songs</button>
+            <button class="nav-item" data-view="albums"><span data-icon="disc"></span> Albums</button>
+            <button class="nav-item" data-view="artists"><span data-icon="user"></span> Artists</button>
+            <button class="nav-item" data-view="genres"><span data-icon="tag"></span> Genres</button>
+            <button class="nav-item" data-view="stats"><span data-icon="bars"></span> Stats</button>
+            <button class="nav-item" data-view="sync"><span data-icon="folder"></span> Sync to Device</button>
+            <div class="nav-section">Smart Playlists <span>
+              <button class="btn-add-playlist" id="btn-add-smart" title="New Smart Playlist" aria-label="New smart playlist"><span data-icon="plus"></span></button></span></div>
+            <button class="nav-item" data-smart="favorites"><span data-icon="heart"></span> Favorites</button>
+            <button class="nav-item" data-smart="top"><span data-icon="star"></span> Top Rated</button>
+            <button class="nav-item" data-smart="recent"><span data-icon="clock"></span> Recently Played</button>
+            <button class="nav-item" data-smart="most"><span data-icon="bars"></span> Most Played</button>
+            <button class="nav-item" data-smart="added"><span data-icon="plus"></span> Recently Added</button>
+            <button class="nav-item" data-smart="stale"><span data-icon="moon"></span> Not Played in a Month</button>
+            <button class="nav-item" data-smart="never"><span data-icon="music"></span> Never Played</button>
+            <div id="smart-custom"></div>
+            <div class="nav-section">Playlists <span>
+              <button class="btn-add-playlist" id="btn-import-playlist" title="Import playlist (M3U)" aria-label="Import playlist"><span data-icon="download"></span></button>
+              <button class="btn-add-playlist" id="btn-add-playlist" title="New Playlist" aria-label="New playlist"><span data-icon="plus"></span></button></span></div>
+            <div id="playlists-nav"></div>
+          </nav>
+          <div class="side-foot">
+            <button class="nav-item settings-btn" data-view="settings"><span data-icon="settings"></span> Settings</button>
+          </div>
+          <div id="resize" role="separator" aria-orientation="vertical"></div>
+        </aside>
+        <section id="workspace" class="glass panel">
+          <div id="content">
+            <div id="view-library" class="view active">
+              <div class="view-header">
+                <h2>Songs</h2>
+                <div class="view-actions" data-list="songs">
+                  <button class="btn primary" data-list-play><span data-icon="play"></span> Play</button>
+                  <button class="btn" data-list-shuffle><span data-icon="shuffle"></span> Shuffle</button>
+                  <button class="btn" id="btn-duplicates">Find Duplicates</button>
+                  <input type="search" id="library-search" class="search-box small" placeholder="Filter songs..." />
+                </div>
+              </div>
+              <div id="library-content"></div>
+            </div>
+            <div id="view-albums" class="view">
+              <div class="view-header">
+                <h2>Albums</h2>
+                <div class="view-actions" data-list="albums">
+                  <input type="search" id="album-search" class="search-box small" placeholder="Search albums..." aria-label="Search albums by name or artist" />
+                  <div class="segmented" role="group" aria-label="Album view">
+                    <button data-album-view="cards">Cards</button>
+                    <button data-album-view="vinyl">Vinyl</button>
+                    <button data-album-view="shelf">Shelf</button>
+                    <button data-album-view="display">Display</button>
+                    <button data-album-view="crate">Crate</button>
+                  </div>
+                  <button class="btn primary" data-list-play><span data-icon="play"></span> Play</button>
+                  <button class="btn" data-list-shuffle><span data-icon="shuffle"></span> Shuffle</button>
+                </div>
+              </div>
+              <div id="albums-content" class="albums-grid"></div>
+            </div>
+            <div id="view-artists" class="view">
+              <div class="view-header">
+                <h2>Artists</h2>
+                <div class="view-actions" data-list="artists">
+                  <button class="btn primary" data-list-play><span data-icon="play"></span> Play</button>
+                  <button class="btn" data-list-shuffle><span data-icon="shuffle"></span> Shuffle</button>
+                </div>
+              </div>
+              <div id="artists-content" class="artists-grid"></div>
+            </div>
+            <div id="view-genres" class="view">
+              <div class="view-header">
+                <h2>Genres</h2>
+                <div class="view-actions" data-list="genres">
+                  <button class="btn primary" data-list-play><span data-icon="play"></span> Play</button>
+                  <button class="btn" data-list-shuffle><span data-icon="shuffle"></span> Shuffle</button>
+                </div>
+              </div>
+              <div id="genres-content" class="albums-grid"></div>
+            </div>
+            <div id="view-lib-genre" class="view">
+              <button class="btn back-btn" data-back><span data-icon="back"></span> Back</button>
+              <div id="lib-genre-content"></div>
+            </div>
+            <div id="view-lib-album" class="view">
+              <button class="btn back-btn" data-back><span data-icon="back"></span> Back</button>
+              <div id="lib-album-content"></div>
+            </div>
+            <div id="view-lib-artist" class="view">
+              <button class="btn back-btn" data-back><span data-icon="back"></span> Back</button>
+              <div id="lib-artist-content"></div>
+            </div>
+            <div id="view-lib-playlist" class="view">
+              <button class="btn back-btn" data-back><span data-icon="back"></span> Back</button>
+              <div id="lib-playlist-content"></div>
+            </div>
+            <div id="view-lib-smart" class="view">
+              <div id="lib-smart-content"></div>
+            </div>
+            <div id="view-lib-dupes" class="view">
+              <button class="btn back-btn" data-back><span data-icon="back"></span> Back</button>
+              <div id="lib-dupes-content"></div>
+            </div>
+            <div id="view-stats" class="view">
+              <div class="view-header">
+                <h2>Stats</h2>
+                <div class="view-actions"><select id="stats-month" class="latest-language" aria-label="Month"></select></div>
+              </div>
+              <div id="stats-content"></div>
+            </div>
+            <div id="view-sync" class="view">
+              <div class="view-header">
+                <h2>Sync to Device</h2>
+                <div class="view-actions"><button class="btn" id="btn-devices">Refresh</button></div>
+              </div>
+              <div id="sync-content"></div>
+            </div>
+            <div id="view-settings" class="view">
+              <div class="view-header settings-header">
+                <button class="btn back-btn" data-back><span data-icon="back"></span> Back</button>
+                <h2>Settings</h2>
+              </div>
+              <div id="settings-content"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer id="player" class="glass panel hidden">
+        <div class="player-track">
+          <img id="player-artwork" src="" alt="" title="Show song" />
+          <div class="player-info">
+            <button id="player-title" class="player-title player-link" title="Show song">Not Playing</button>
+            <div class="player-sub">
+              <button id="player-artist" class="player-link" title="Show artist"></button>
+              <button id="player-album" class="player-link" title="Show album"></button>
+            </div>
+          </div>
+        </div>
+        <button class="player-btn small" id="btn-fav" title="Favorite" aria-label="Favorite"><span data-icon="heart"></span></button>
+        <div class="player-controls">
+          <button class="player-btn small" id="btn-shuffle" title="Shuffle" aria-label="Shuffle"><span data-icon="shuffle"></span></button>
+          <button class="player-btn" id="btn-prev" title="Previous"><span data-icon="prev"></span></button>
+          <button class="player-btn play" id="btn-play" title="Play"><span data-icon="play"></span></button>
+          <button class="player-btn" id="btn-next" title="Next"><span data-icon="next"></span></button>
+          <button class="player-btn small" id="btn-repeat" title="Repeat: off" aria-label="Repeat: off"><span data-icon="repeat"></span></button>
+        </div>
+        <div class="player-visualizer">
+          <canvas id="visualizer" width="200" height="48"></canvas>
+        </div>
+        <div class="player-progress">
+          <span id="player-time">0:00</span>
+          <div class="seek-wrap">
+            <canvas id="waveform" aria-hidden="true"></canvas>
+            <input type="range" id="player-seek" class="seek-bar" min="0" max="100" step="0.1" value="0" aria-label="Seek" />
+          </div>
+          <span id="player-duration">0:00</span>
+        </div>
+        <div class="player-volume">
+          <button class="player-btn small" id="btn-volume" title="Volume"><span data-icon="volume"></span></button>
+          <input type="range" id="player-volume" class="volume-bar" min="0" max="100" value="100" />
+        </div>
+        <div class="player-extras">
+          <span id="sleep-left" class="hidden" title="Sleep timer"></span>
+          <button class="player-btn small" id="btn-lyrics" title="Lyrics" aria-label="Lyrics"><span data-icon="lyrics"></span></button>
+          <button class="player-btn small" id="btn-queue" title="Up Next" aria-label="Up Next"><span data-icon="queue"></span></button>
+          <button class="player-btn small" id="btn-more" title="Sleep timer, sound and mini player" aria-label="Sleep timer, sound and mini player"><span data-icon="more"></span></button>
+          <button class="player-btn small" id="btn-expand" title="Back to full window" aria-label="Back to full window"><span data-icon="expand"></span></button>
+        </div>
+      </footer>
+    </div>
+    <div id="toasts" aria-live="polite"></div>
+    <audio id="audio-player" preload="auto"></audio>
+  </body>
+</html>

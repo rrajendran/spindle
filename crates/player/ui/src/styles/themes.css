@@ -1,0 +1,114 @@
+/* Theme variables */
+:root, body.theme-light {
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --bg1: #f5f5f7;
+  --bg2: #e8e8ed;
+  --bg3: #d2d2d7;
+  --accent: #0071e3;
+  --accent-2: #bf5af2;
+  --on-accent: #fff;
+  --danger: #ff3b30;
+  --ok: #34c759;
+  --tint: 255 255 255;
+  --tint-a: .68;
+  --line: 0 0 0;
+  --line-a: .08;
+  --shadow: 0 0 0;
+  --field: 0 0 0;
+  --field-a: .04;
+}
+
+body.theme-dark {
+  --text: #f5f5f7;
+  --muted: #98989d;
+  --bg1: #1d1d1f;
+  --bg2: #2c2c2e;
+  --bg3: #3a3a3c;
+  --accent: #0a84ff;
+  --accent-2: #bf5af2;
+  --on-accent: #fff;
+  --danger: #ff453a;
+  --ok: #30d158;
+  --tint: 44 44 46;
+  --tint-a: .72;
+  --line: 255 255 255;
+  --line-a: .1;
+  --shadow: 0 0 0;
+  --field: 255 255 255;
+  --field-a: .06;
+}
+
+body.theme-midnight {
+  --text: #e5e5ea;
+  --muted: #8e8e93;
+  --bg1: #0a0a0c;
+  --bg2: #141418;
+  --bg3: #1e1e24;
+  --accent: #64d2ff;
+  --accent-2: #ff6961;
+  --on-accent: #000;
+  --danger: #ff6961;
+  --ok: #32d74b;
+  --tint: 20 20 24;
+  --tint-a: .78;
+  --line: 255 255 255;
+  --line-a: .08;
+  --shadow: 0 0 0;
+  --field: 255 255 255;
+  --field-a: .05;
+}
+
+body.theme-aurora {
+  --text: #eefaf7; --muted: #9fc2bd; --bg1: #07161f; --bg2: #123f42; --bg3: #2f2160;
+  --accent: #3ee6b4; --accent-2: #9b6bff; --on-accent: #04201a; --danger: #ff6b7d; --ok: #3ee6b4;
+  --tint: 16 44 52; --tint-a: .55; --line: 200 255 240; --line-a: .12; --shadow: 0 0 0; --field: 200 255 240; --field-a: .07;
+}
+
+body.theme-sunset {
+  --text: #fff4ee; --muted: #e3bcc4; --bg1: #2a1038; --bg2: #7a2650; --bg3: #c25a3c;
+  --accent: #ff9f5a; --accent-2: #ff4f8b; --on-accent: #2b1000; --danger: #ff7a7a; --ok: #7ee08a;
+  --tint: 62 24 52; --tint-a: .55; --line: 255 225 215; --line-a: .14; --shadow: 20 0 10; --field: 255 225 215; --field-a: .08;
+}
+
+body.theme-ocean {
+  --text: #ecf7ff; --muted: #9bbdd6; --bg1: #041326; --bg2: #08365c; --bg3: #0c6a80;
+  --accent: #45c8ff; --accent-2: #2ee6c9; --on-accent: #00202e; --danger: #ff7272; --ok: #46dd9a;
+  --tint: 10 40 70; --tint-a: .55; --line: 200 235 255; --line-a: .12; --shadow: 0 0 0; --field: 200 235 255; --field-a: .07;
+}
+
+body.theme-forest {
+  --text: #f1f8ee; --muted: #aac2a8; --bg1: #0a1710; --bg2: #173a27; --bg3: #3d5a2c;
+  --accent: #9ed36a; --accent-2: #e2b85a; --on-accent: #10200a; --danger: #ff7b6b; --ok: #9ed36a;
+  --tint: 22 46 32; --tint-a: .58; --line: 220 255 215; --line-a: .12; --shadow: 0 0 0; --field: 220 255 215; --field-a: .07;
+}
+
+body.theme-rose {
+  --text: #3a1522; --muted: #8a5566; --bg1: #fff3f6; --bg2: #ffdbe6; --bg3: #f7b4cb;
+  --accent: #d6336c; --accent-2: #ff8fab; --on-accent: #fff; --danger: #c92a2a; --ok: #2b8a3e;
+  --tint: 255 244 248; --tint-a: .55; --line: 120 20 60; --line-a: .1; --shadow: 90 20 45; --field: 120 20 60; --field-a: .05;
+}
+
+body.theme-dark, body.theme-midnight, body.theme-aurora, body.theme-sunset, body.theme-ocean, body.theme-forest { color-scheme: dark; }
+
+@media (prefers-color-scheme: dark) {
+  body.theme-system {
+    --text: #f5f5f7;
+    --muted: #98989d;
+    --bg1: #1d1d1f;
+    --bg2: #2c2c2e;
+    --bg3: #3a3a3c;
+    --accent: #0a84ff;
+    --accent-2: #bf5af2;
+    --on-accent: #fff;
+    --danger: #ff453a;
+    --ok: #30d158;
+    --tint: 44 44 46;
+    --tint-a: .72;
+    --line: 255 255 255;
+    --line-a: .1;
+    --shadow: 0 0 0;
+    --field: 255 255 255;
+    --field-a: .06;
+  }
+}
